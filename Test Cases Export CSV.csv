@@ -1,0 +1,98 @@
+Test Case ID,Title,Suite,Test Type,Priority,Test Steps,Expected Result,Status
+,,,,,,,
+TC-1,Verify User Registration,Authentication,Smoke,high,"Open the Online Book Store website.
+Click Register.
+Enter a valid name.
+Enter a valid email address.
+Enter a valid password.
+Confirm the password.
+Click Register","User account is created successfully.
+A success message is displayed.
+User is redirected to the homepage or dashboard.",Pass
+TC-2,Verify User Login,Authentication,Automation Candidate,high,"Open the website.
+Click Login.
+Enter a registered email address.
+Enter the correct password.
+Click Login.","User logs in successfully.
+Homepage/dashboard is displayed.
+User's name appears in the header.",Pass
+TC-3,Verify Invalid Login,Authentication,regression,high,"Open the Login page.
+Enter an invalid email or password.
+Click Login.","Login is denied.
+An error message such as ""Invalid email or password"" is displayed.
+User remains on the Login page.",Pass
+TC-4,Browse Book Catalog,Book Catalog,Smoke,medium,"Open the Online Book Store.
+Navigate to the Book Catalog page.","List of available books is displayed.
+Each book shows title, author, price, and image.",Pass
+TC-5,Search Book by Title,Book Catalog,Automation Candidate,high,"Open the homepage.
+Enter a valid book title in the search box.
+Click Search.","Matching books are displayed.
+Search results are relevant to the entered title.",Pass
+TC-6,Search Book by Author,Book Catalog,regression,medium,"Open the homepage.
+Enter a valid author name.
+Click Search.",Books written by the specified author are displayed.,Pass
+TC-7,View Book Details,Book Catalog,regression,high,"Open the Book Catalog.
+Click any book.","Book details page opens.
+Title, author, description, price, and availability are displayed correctly.",Pass
+TC-8,Add Book to Cart,Shopping Cart,Smoke,high,"Open any book's details page.
+Click Add to Cart.","Selected book is added to the shopping cart.
+Cart icon updates with the correct item count.",Pass
+TC-9,Remove Book from Cart,Shopping Cart,regression,high,"Open the shopping cart.
+Click Remove next to a book.","Selected book is removed.
+Cart total updates correctly.",Pass
+TC-10,Update Book Quantity,Shopping Cart,Automation Candidate,medium,"Open the shopping cart.
+Increase or decrease the quantity of a book.
+Save changes if required.","Quantity updates successfully.
+Total price is recalculated correctly.",Pass
+TC-11,Checkout with Valid Payment,Checkout & Payment,Smoke,high,"Add one or more books to the cart.
+Click Checkout.
+Enter valid shipping information.
+Enter valid payment details.
+Click Place Order.","Payment is successful.
+Order is placed successfully.
+Order confirmation page is displayed.",Pass
+TC-12,Checkout with Empty Cart,Checkout & Payment,regression,medium,"Ensure the shopping cart is empty.
+Click Checkout.","Checkout is not allowed.
+A message such as ""Your cart is empty"" is displayed.",Pass
+TC-13,Payment Failure,Checkout & Payment,Automation Candidate,high,"Add a book to the cart.
+Proceed to Checkout.
+Enter invalid payment details.
+Click Place Order.","Payment fails.
+Appropriate error message is displayed.
+No order is created.",Fail (invalid payment displays an incorrect error message)
+TC-14,Verify Order Confirmation,Order Management,Smoke,medium,"Complete a successful purchase.
+Wait for the confirmation page.","Order confirmation page appears.
+Order number is generated.
+Order summary is displayed.",Pass
+TC-15,View Order History,Order Management,regression,medium,"Log in with a registered account.
+Navigate to My Orders or Order History.","Previous orders are displayed.
+Each order shows its number, date, status, and total amount",Blocked (Order History service temporarily unavailable)
+TC-16,Verify Invalid Login (Negative),Authentication,Negative,high,"Open the Login page.
+Enter a valid registered email.
+Enter an incorrect password.
+Click Login.","Login is unsuccessful.
+An error message such as ""Invalid email or password"" is displayed.
+User remains on the Login page",Pass
+TC-17,Security Test Case,Non-Functional Testing,security/regression,high,"Open the Login page.
+Enter a password in the password field.
+Observe how the password is displayed.
+Submit valid credentials.","Password characters are masked.
+Login occurs over a secure connection (HTTPS).
+User credentials are handled securely.",Pass
+TC-18,Performance Test Case,Non-Functional Testing,performance/Regression,high,"Open the Online Book Store homepage.
+Measure the page loading time.
+Repeat the test several times under normal network conditions.","Homepage loads within 3 seconds.
+No noticeable delays or performance issues occur.",Pass
+TC-19,Usability Test Case,Non-Functional Testing,usability,medium,"Open the Online Book Store.
+Navigate through Home, Book Catalog, Cart, and Profile pages.
+Verify menus, buttons, and links are easy to identify and use.","Users can navigate the website easily.
+Menus, buttons, and links are clear and responsive.
+No navigation issues are observed.",Pass
+TC-20,Scalability,Non-Functional Testing,regression,medium,"Simulate multiple users accessing the Online Book Store simultaneously (or review the application's behavior under increased load).
+Browse books, search for books, and add items to the cart.
+Monitor the application's responsiveness.","The application remains stable and responsive.
+Core features continue to function correctly without significant performance degradation or crashes.",Pass
+TC-21,Availability,Non-Functional Testing,regression,medium,"Open the Online Book Store website.
+Access the homepage and navigate to Login, Book Catalog, and Cart pages.
+Verify that all pages load successfully without downtime.","The website is available and accessible.
+All major pages load successfully without server errors or downtime.",Pass
